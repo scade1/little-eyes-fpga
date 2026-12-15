@@ -1,0 +1,120 @@
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_connect -ip 127.0.0.1 -port 65420
+Unable to open file 'D:/???/log/cfg.log'.
+Connecting to server[127.0.0.1 : 65420].
+Unable to open file 'D:/???/log/cfg.log'.
+Connect to server[127.0.0.1 : 65420] successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[check version information] execute successfully, takes 0.0 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[get_cable_paras] execute successfully, takes 1.6 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_connect -ip 127.0.0.1 -port 65420 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_set_cable_property -index 0 -freq 5Mhz
+Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[set_cable_paras] execute successfully, takes 1.1 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_set_cable_property -index 0 -freq 5Mhz successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_scan_chain
+Unable to open file 'D:/???/log/cfg.log'.
+PANGO USB CABLE II cable driver: D2XX DLL
+Unable to open file 'D:/???/log/cfg.log'.
+PG2L100H
+Unable to open file 'D:/???/log/cfg.log'.
+This device configure situation (done bit): 1
+Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Open config cable] execute successfully, takes 0.4 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_scan_chain successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_assign_file -d 0 -f F:/pango/PDS_2022.2-SP6.1/arch/vendor/pango/arch/cdt/cfg_fpga_voltage_sbit/Logos2/PG2L100H/3V3_f1.sbit
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_assign_file -d 0 -f F:/pango/PDS_2022.2-SP6.1/arch/vendor/pango/arch/cdt/cfg_fpga_voltage_sbit/Logos2/PG2L100H/3V3_f1.sbit successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_program -d 0
+The Progress: 0%The Progress: ¨„¨„13%The Progress: ¨„¨„¨„17%The Progress: ¨„¨„¨„¨„21%The Progress: ¨„¨„¨„¨„¨„25%The Progress: ¨„¨„¨„¨„¨„¨„33%The Progress: ¨„¨„¨„¨„¨„¨„¨„38%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„42%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„46%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„50%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„58%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„62%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„66%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„71%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„75%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„83%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„87%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„91%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„95%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„100%Unable to open file 'D:/???/log/cfg.log'.
+The done bit is 1
+Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Program] execute successfully, takes 0.5 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_program -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_scan_device -d 0
+Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Scan Outer SPI Flash] execute successfully, takes 0.4 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_scan_device -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_assign_file -d 0 -f F:/pango/tmp_docs/flash_notes/cam_720p_syncfix_x8_1.sfc
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_assign_file -d 0 -f F:/pango/tmp_docs/flash_notes/cam_720p_syncfix_x8_1.sfc successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_erase -d 0
+The Progress: ¨„6%The Progress: ¨„¨„11%The Progress: ¨„¨„¨„15%The Progress: ¨„¨„¨„¨„22%The Progress: ¨„¨„¨„¨„¨„25%The Progress: ¨„¨„¨„¨„¨„¨„32%The Progress: ¨„¨„¨„¨„¨„¨„¨„36%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„42%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„46%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„53%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„56%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„60%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„67%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„70%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„77%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„80%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„87%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„91%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„98%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„101%Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Erase Outer Flash] execute finish, takes 6.7 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_erase -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_program -d 0
+The Progress: ¨„6%The Progress: ¨„¨„11%The Progress: ¨„¨„¨„15%The Progress: ¨„¨„¨„¨„20%The Progress: ¨„¨„¨„¨„¨„25%The Progress: ¨„¨„¨„¨„¨„¨„30%The Progress: ¨„¨„¨„¨„¨„¨„¨„35%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„40%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„45%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„50%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„55%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„60%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„65%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„70%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„75%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„80%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„85%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„90%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„95%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„100%Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Program Outer Flash] execute finish, takes 45.8 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_program -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_verify -d 0
+The Progress: ¨„6%The Progress: ¨„¨„11%The Progress: ¨„¨„¨„15%The Progress: ¨„¨„¨„¨„20%The Progress: ¨„¨„¨„¨„¨„25%The Progress: ¨„¨„¨„¨„¨„¨„30%The Progress: ¨„¨„¨„¨„¨„¨„¨„35%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„40%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„45%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„50%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„55%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„60%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„65%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„70%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„75%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„80%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„85%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„90%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„95%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„100%Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Verify Outer Flash] execute successfully, takes 3.7 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_verify -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_assign_file -d 0 -f F:/pango/PDS_2022.2-SP6.1/arch/vendor/pango/arch/cdt/cfg_fpga_voltage_sbit/Logos2/PG2L100H/3V3_f2.sbit
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_assign_file -d 0 -f F:/pango/PDS_2022.2-SP6.1/arch/vendor/pango/arch/cdt/cfg_fpga_voltage_sbit/Logos2/PG2L100H/3V3_f2.sbit successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_program -d 0
+The Progress: 0%The Progress: ¨„¨„13%The Progress: ¨„¨„¨„17%The Progress: ¨„¨„¨„¨„21%The Progress: ¨„¨„¨„¨„¨„25%The Progress: ¨„¨„¨„¨„¨„¨„33%The Progress: ¨„¨„¨„¨„¨„¨„¨„37%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„41%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„45%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„54%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„58%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„62%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„66%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„70%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„78%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„82%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„86%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„90%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„98%Unable to open file 'D:/???/log/cfg.log'.
+The done bit is 1
+Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Program] execute successfully, takes 0.4 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_program -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_scan_device -d 0
+Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Scan Outer SPI Flash] execute successfully, takes 0.5 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_scan_device -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_assign_file -d 0 -f F:/pango/tmp_docs/flash_notes/cam_720p_syncfix_x8_2.sfc
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_assign_file -d 0 -f F:/pango/tmp_docs/flash_notes/cam_720p_syncfix_x8_2.sfc successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_erase -d 0
+The Progress: ¨„6%The Progress: ¨„¨„11%The Progress: ¨„¨„¨„15%The Progress: ¨„¨„¨„¨„22%The Progress: ¨„¨„¨„¨„¨„25%The Progress: ¨„¨„¨„¨„¨„¨„32%The Progress: ¨„¨„¨„¨„¨„¨„¨„36%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„42%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„46%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„53%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„56%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„60%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„67%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„70%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„77%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„80%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„87%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„91%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„98%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„101%Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Erase Outer Flash] execute finish, takes 6.7 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_erase -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_program -d 0
+The Progress: ¨„6%The Progress: ¨„¨„11%The Progress: ¨„¨„¨„15%The Progress: ¨„¨„¨„¨„20%The Progress: ¨„¨„¨„¨„¨„25%The Progress: ¨„¨„¨„¨„¨„¨„30%The Progress: ¨„¨„¨„¨„¨„¨„¨„35%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„40%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„45%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„50%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„55%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„60%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„65%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„70%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„75%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„80%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„85%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„90%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„95%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„100%Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Program Outer Flash] execute finish, takes 45.9 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_program -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_verify -d 0
+The Progress: ¨„6%The Progress: ¨„¨„11%The Progress: ¨„¨„¨„15%The Progress: ¨„¨„¨„¨„20%The Progress: ¨„¨„¨„¨„¨„25%The Progress: ¨„¨„¨„¨„¨„¨„30%The Progress: ¨„¨„¨„¨„¨„¨„¨„35%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„40%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„45%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„50%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„55%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„60%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„65%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„70%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„75%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„80%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„85%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„90%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„95%The Progress: ¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„¨„100%Unable to open file 'D:/???/log/cfg.log'.
+COMMAND[Verify Outer Flash] execute successfully, takes 3.7 secs.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_jtag_flash_verify -d 0 successfully.
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_disconnect
+Unable to open file 'D:/???/log/cfg.log'.
+Server is disconnect
+Unable to open file 'D:/???/log/cfg.log'.
+Executing : cfg_disconnect successfully.
