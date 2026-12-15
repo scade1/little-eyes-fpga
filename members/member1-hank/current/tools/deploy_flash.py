@@ -120,8 +120,15 @@ exit
         except Exception:
             js.kill()
     print(out[-4000:])
-    if code != 0 or not any(k in out.lower() for k in ("successfully", "verify", "success")):
-        raise SystemExit("Flash program/verify did not report success (exit %s). See %s" % (code, log))
+    low = out.lower()
+    bad = ("cablelist is empty", "operation error", "e: configuration", "tcl execute warning", "e: flow-")
+    program_ok = "executing : cfg_flash_program successfully" in low
+    verify_ok = "executing : cfg_flash_verify successfully" in low
+    if code != 0 or any(k in low for k in bad) or not program_ok or not verify_ok:
+        raise SystemExit(
+            "Flash program/verify did not succeed (exit %s; program_ok=%s; verify_ok=%s). See %s"
+            % (code, program_ok, verify_ok, log)
+        )
     print("\nFLASH PROGRAMMED AND VERIFIED.")
     print("NEXT: power-cycle the board (OFF >=5 s, then ON) and verify UART/HDMI/UVC.")
     print("If the board does not boot from Flash, check the boot mode and the SPI X8 setting.")

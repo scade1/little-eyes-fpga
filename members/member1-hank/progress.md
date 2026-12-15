@@ -8,7 +8,7 @@
 ## Latest status
 
 - **Chessboard:** printed and placed; the earlier blocker is resolved.
-- **Board right now:** no running bitstream. UART COM9 has 0 valid records, UVC receives an all-black frame (mean 0), HDMI has no output. The FTDI downloader is not enumerated. Local 8090, the Cloudflare tunnel and GitHub Pages are all healthy.
+- **Board right now:** no running bitstream. UART COM9 has 0 valid records, UVC receives an all-black frame (mean 0), HDMI has no output. Local 8090, the Cloudflare tunnel and GitHub Pages are all healthy. Windows now enumerates an FTDI USB Serial Converter A/B (COM10/11), but PDS CDT reports an empty CableList; prior successful JTAG logs show Pango USB Cable II. The first Flash attempt did not program; the script false-success check is fixed.
 - **Cause:** the board was power-cycled; the bitstream and H were only in SRAM.
 - **Persistent storage:** two QSPI flashes, Winbond W25Q128JV (compatible XT25BF128FSSIGU-W), 128 Mb each, 256 Mb total, up to 8-bit mode. New rule: every bitstream update must be flashed to these devices and power-cycle verified.
 - **Prepared .sfc:** `cfg_gen_sfc -is_x8 TRUE -device_name W25Q128` generated two X8 files: `cam_720p_syncfix_x8_1.sfc` and `cam_720p_syncfix_x8_2.sfc` (1,896,827 bytes each).
@@ -48,4 +48,5 @@
 - Board has no bitstream; Flash programming not executed yet.
 - The dual-flash SPI X8 Tcl path (assign two `.sfc` files) needs its first real-board run and power-cycle check.
 - H2/H3, real H, end-to-end, video and final PPT are not complete.
+
 
