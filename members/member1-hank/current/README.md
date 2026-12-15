@@ -4,20 +4,34 @@
 
 These are the files currently in use. They are not a history of completed work.
 
-## Bitstream
+## Bitstream (SRAM input)
 
 - `bitstream/cam_720p_syncfix.sbit`
 - Size: 3,791,112 bytes
 - SHA-256: `A1823F8ED820E45F7F49EA034F5752981E9A2DD1A5C7061BA062EED1FBF7CA52`
 - Board: MES2L676-BASE-V1.2 + PG2L100H; camera module on J2.
-- The board loses SRAM bitstream and H on power-off.
+- The board loses SRAM bitstream and H on power-off; do not use SRAM as the final delivery.
+
+## Persistent Flash images (dual QSPI, SPI X8)
+
+- `bitstream/cam_720p_syncfix_x8_1.sfc` (1,896,827 bytes)
+- `bitstream/cam_720p_syncfix_x8_2.sfc` (1,896,827 bytes)
+- Generated offline with `cfg_gen_sfc -is_x8 TRUE -device_name W25Q128 -fast_mode FALSE`.
+- Board storage: two Winbond W25Q128JV (or XT25BF128FSSIGU-W) QSPI flashes, 128 Mb each, 256 Mb total, 8-bit mode. Flash bank 3.3 V.
+- Not programmed yet. Programming path: CDT `cfg_flash_scan_device` → erase → assign both `.sfc` → program → verify; then power-cycle verify.
+
+## Flash deployment
+
+- `tools/deploy_flash.ps1` — `.sfc` generation + CDT Flash program/verify. First real-board run pending.
+- `tools/deploy_final.ps1` — **SRAM only**; do not use as final delivery.
+- Requirement from 2026-12-15: every bitstream update must be persisted to Flash and power-cycle verified.
 
 ## Current H
 
 - `h_default/parameters.bin` (97 bytes; sequence 0)
 - SHA-256: `24246045C2D7B5FBD41188F777EB41742228B6AB4DDF1D86FE42F9370EDB868B`
-- This is the RTL design default (`DEFAULT_L/R`), **not a calibration**. Current state: `active_seq=0`, `mat_reject=0`, `invalid_px=220160`, `seam_rows=548`.
-- Real H is still pending; ALPHA/DP currently show ghosting.
+- This is the RTL design default (`DEFAULT_L/R`), **not a calibration**. The board currently has no bitstream; H is not loaded.
+- Real H is still pending; ALPHA/DP currently show ghosting when the board is programmed.
 
 ## Live server
 
@@ -25,8 +39,7 @@ These are the files currently in use. They are not a history of completed work.
 - Start: `py -3 uvc_mjpeg_server.py --index 1 --backend dshow --port 8090`
 - Current local URL: `http://127.0.0.1:8090/`
 - Default view: full HDMI 1280×720 (`view=full`); left-eye 640×480 crop link is still available (`view=left`).
-- Capture: ~23.5 fps; board HDMI output: 60 fps.
-- UVC capture card must use DirectShow index 1; MSMF index 1 can hang on this PC.
+- Current board has no HDMI output, so the live frame is black until Flash programming succeeds.
 
 ## Calibration / acceptance tools
 
@@ -41,7 +54,7 @@ These are the files currently in use. They are not a history of completed work.
 ## Chessboard
 
 - `chessboard/chessboard_9x6_22mm_A4.pdf`
-- A4 landscape, 9×6 inner corners, 22 mm squares; print at 100 %; verify the 100 mm ruler. Not printed as of 2026-12-15.
+- A4 landscape, 9×6 inner corners, 22 mm squares; print at 100 %; verify the 100 mm ruler. Printed and placed as of 2026-12-15.
 
 ## Reference image
 

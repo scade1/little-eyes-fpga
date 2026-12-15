@@ -30,15 +30,27 @@ The GitHub Pages page is the public landing page. The live image is relayed from
 members/
   member1-hank/        Hank's work area
     progress.md        latest status + remaining improvements only
-    current/           files currently in use (bitstream, H parameter, live server, tools, chessboard)
+    current/           files currently in use (bitstream, X8 flash images, H parameter, live server, tools, chessboard)
+    future/            remaining roadmap
   member2/             reserved work area (unnamed)
   member3/             reserved work area (unnamed)
 docs/                  GitHub Pages (public live page)
 ```
 
+## Flash persistence requirement (2026-12-15)
+
+Every bitstream update must be persisted to the board's dual QSPI Flash (two W25Q128JV, SPI X8, 3.3 V bank), not just SRAM. Flow:
+
+1. Build `.sbit`.
+2. `cfg_gen_sfc -is_x8 TRUE -device_name W25Q128 -fast_mode FALSE` → two `.sfc` files.
+3. CDT `cfg_flash_scan_device` → erase → assign both `.sfc` → `cfg_flash_program` → `cfg_flash_verify`.
+4. Power-cycle the board and verify UART/HDMI.
+
+The current `algo/deploy_final.ps1` is SRAM-only; persistent deployment uses `algo/deploy_flash.ps1`. The dual-flash Tcl path needs its first real-board run and power-cycle verification.
+
 ## Current snapshot (2026-12-15)
 
-- Board: MES2L676-BASE-V1.2 + PG2L100H; Double_OV5640 on J2.
-- Current mode: ALPHA (mode 3, LD0+LD1); sync=1, pairs/s=30, fault=0; HUD LCK, fps 60.
-- Current H: design default (`DEFAULT_L/R`), not calibrated; ALPHA/DP still show ghosting; real H pending.
-- Live: local 8090 server HTTP 200, full HDMI 1280×720, ~23.5 fps; public GitHub Pages + tunnel.
+- Board has **no running bitstream** after a power cycle; UART has 0 valid records, HDMI/UVC is all black.
+- FTDI downloader is not enumerated; the X8 `.sfc` pair is ready; Flash programming is pending the downloader.
+- Chessboard is printed and placed; real H, H2/H3 still pending.
+- Local 8090, Cloudflare tunnel and GitHub Pages are healthy.

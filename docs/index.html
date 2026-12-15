@@ -28,11 +28,11 @@ ul { line-height: 1.8; color: #b9c9d9; }
   <div class="sub">Stereo OV5640 real-time stitching / fusion · MES2L676-BASE-V1.2 + PG2L100H · public live page</div>
 
   <div class="card">
-    <div><span class="pill">LIVE</span><span class="pill">ALPHA</span><span class="pill">design-default H</span><span class="pill">real H pending</span></div>
+    <div><span class="pill">LIVE PAGE</span><span class="pill">BOARD OFFLINE</span><span class="pill">FLASH REPROGRAMMING</span><span class="pill">real H pending</span></div>
     <img id="live" class="cam" src="preview.jpg" alt="Live stereo camera frame">
     <div class="caption" id="status">正在读取当前直播地址…</div>
     <div class="caption">
-      The live image comes from Hank's local UVC/FPGA stream through a Cloudflare Quick Tunnel. It is available while the board, his PC and the tunnel are running. If the live endpoint is unavailable, the latest static preview frame is shown. Real calibration, H2/H3 acceptance and final seam numbers are still pending; the current ALPHA output is only a temporary display.
+      The board currently has no running bitstream after a power cycle (the previous bitstream lived only in SRAM). The dual-QSPI X8 .sfc images are prepared; Flash programming and the power-cycle verification are pending the FTDI downloader. The live image will stay black until the board is reprogrammed. The live image comes from Hank's local UVC/FPGA stream through a Cloudflare Quick Tunnel; if the live endpoint is unavailable, the latest static preview frame is shown. Real calibration, H2/H3 acceptance and final seam numbers are still pending.
     </div>
   </div>
 
@@ -44,7 +44,7 @@ ul { line-height: 1.8; color: #b9c9d9; }
   </div>
 
   <div class="card caption">
-    Board: sync=1, pairs/s=30, fault=0, HUD LCK, fps=60. Current mode: ALPHA (mode 3). Current H: RTL design default, not calibrated. Real H needs the printed 9×6 chessboard and a bright, flat wall placement.
+    Board: waiting for the FTDI downloader; no bitstream currently loaded. Persistent deployment uses the dual QSPI Flash (W25Q128JV ×2, SPI X8, 3.3 V). Real H needs the printed 9×6 chessboard and a bright, flat wall placement; the chessboard is already printed and placed.
   </div>
 </div>
 <script>
