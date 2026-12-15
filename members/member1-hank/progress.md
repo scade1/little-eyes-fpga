@@ -1,4 +1,4 @@
-# Hank — Latest Progress
+﻿# Hank 鈥?Latest Progress
 
 **Updated:** 2026-12-15 (Asia/Shanghai)
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | Current bitstream | `current/bitstream/cam_720p_syncfix.sbit` | SRAM input only; SHA-256 `A1823F8ED820E45F7F49EA034F5752981E9A2DD1A5C7061BA062EED1FBF7CA52` |
 | Dual-flash X8 images | `current/bitstream/cam_720p_syncfix_x8_1.sfc`, `..._2.sfc` | Generated offline; not flashed yet |
-| Flash deployment script | `current/tools/deploy_flash.ps1` | `.sfc` generation + CDT `cfg_flash_*` + verify; first real run pending |
+| Flash deployment script | `current/tools/deploy_flash.py` | `py -3` entry; `.sfc` generation + CDT `cfg_flash_*` + verify; first real run pending (PowerShell `.ps1` is blocked by execution policy) |
 | Old SRAM script | `current/tools/deploy_final.ps1` | SRAM only; do not use as final delivery |
 | Default H packet | `current/h_default/parameters.bin` | 97 B design default; not calibrated |
 | Live server | `current/live_server/uvc_mjpeg_server.py` | local 8090; waiting for board output |
@@ -28,23 +28,24 @@
 
 ## Remaining / next improvements
 
-**P0 — restore the board, persist to Flash**
+**P0 鈥?restore the board, persist to Flash**
 - Power the board, plug the FTDI downloader (keep the COM9 UART; temporarily unplug the UVC capture card if ports are limited).
 - Run `deploy_flash.ps1`: scan the two SPI flashes, erase, assign both X8 `.sfc`, program, verify.
 - Power-cycle the board and confirm UART/HDMI/UVC return without reflashing SRAM.
-- From now on every bitstream update: `.sbit → .sfc (X8) → Flash → power-cycle verify`.
+- From now on every bitstream update: `.sbit 鈫?.sfc (X8) 鈫?Flash 鈫?power-cycle verify`.
 
-**P0 — real H and H2/H3**
+**P0 鈥?real H and H2/H3**
 - Capture raw LEFT_ONLY/RIGHT_ONLY chessboard images; corner H; UART load; `accept_corners`; DP_2BAND seam.
 - Produce `calibration.json` and `accept_final.json`.
 
-**P1 — acceptance evidence**
-- End-to-end latency ≤100 ms via phone slow-motion; 3-minute demo video; final defense PPT; final submission package; 10-minute on-site drill.
+**P1 鈥?acceptance evidence**
+- End-to-end latency 鈮?00 ms via phone slow-motion; 3-minute demo video; final defense PPT; final submission package; 10-minute on-site drill.
 
-**P2 — completion**
+**P2 鈥?completion**
 - Four enhancement tasks with real-camera evidence; member2/member3 onboarding; stable public live link.
 
 **Known open issues**
 - Board has no bitstream; Flash programming not executed yet.
 - The dual-flash SPI X8 Tcl path (assign two `.sfc` files) needs its first real-board run and power-cycle check.
 - H2/H3, real H, end-to-end, video and final PPT are not complete.
+

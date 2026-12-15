@@ -1,4 +1,4 @@
-# Little Eyes FPGA
+﻿# Little Eyes FPGA
 
 **Stereo OV5640 real-time image stitching / fusion on MES2L676-BASE-V1.2 (PG2L100H).**
 
@@ -42,11 +42,11 @@ docs/                  GitHub Pages (public live page)
 Every bitstream update must be persisted to the board's dual QSPI Flash (two W25Q128JV, SPI X8, 3.3 V bank), not just SRAM. Flow:
 
 1. Build `.sbit`.
-2. `cfg_gen_sfc -is_x8 TRUE -device_name W25Q128 -fast_mode FALSE` → two `.sfc` files.
-3. CDT `cfg_flash_scan_device` → erase → assign both `.sfc` → `cfg_flash_program` → `cfg_flash_verify`.
+2. `cfg_gen_sfc -is_x8 TRUE -device_name W25Q128 -fast_mode FALSE` 鈫?two `.sfc` files.
+3. CDT `cfg_flash_scan_device` 鈫?erase 鈫?assign both `.sfc` 鈫?`cfg_flash_program` 鈫?`cfg_flash_verify`.
 4. Power-cycle the board and verify UART/HDMI.
 
-The current `algo/deploy_final.ps1` is SRAM-only; persistent deployment uses `algo/deploy_flash.ps1`. The dual-flash Tcl path needs its first real-board run and power-cycle verification.
+The current `algo/deploy_final.ps1` is SRAM-only; persistent deployment uses `py -3 algo\deploy_flash.py` (PowerShell `.ps1` may be blocked by execution policy). The dual-flash Tcl path needs its first real-board run and power-cycle verification.
 
 ## Current snapshot (2026-12-15)
 
@@ -54,3 +54,4 @@ The current `algo/deploy_final.ps1` is SRAM-only; persistent deployment uses `al
 - FTDI downloader is not enumerated; the X8 `.sfc` pair is ready; Flash programming is pending the downloader.
 - Chessboard is printed and placed; real H, H2/H3 still pending.
 - Local 8090, Cloudflare tunnel and GitHub Pages are healthy.
+
