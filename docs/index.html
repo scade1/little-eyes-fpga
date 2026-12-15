@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Eyes FPGA — Live</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0b1016; color: #dce7f2; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .2px; }
+.sub { color: #8ea4b9; font-size: 14px; margin-bottom: 20px; }
+.card { background: #111923; border: 1px solid #223142; border-radius: 12px; padding: 16px; margin: 18px 0; }
+.cam { display: block; width: 100%; height: auto; background: #000; border-radius: 8px; border: 1px solid #243345; }
+.caption { color: #8ea4b9; font-size: 13px; margin-top: 10px; line-height: 1.7; }
+.links a { color: #7ec8ff; text-decoration: none; margin-right: 18px; font-size: 14px; }
+.links a:hover { text-decoration: underline; }
+.pill { display: inline-block; padding: 2px 9px; border: 1px solid #2b4258; border-radius: 999px; color: #9fc9e8; font-size: 12px; margin-right: 8px; }
+code { background: #0a121b; border: 1px solid #1c2b3b; border-radius: 5px; padding: 1px 5px; font-size: 12px; }
+ul { line-height: 1.8; color: #b9c9d9; }
+.offline { color: #ffcf7a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Little Eyes FPGA</h1>
+  <div class="sub">Stereo OV5640 real-time stitching / fusion · MES2L676-BASE-V1.2 + PG2L100H · public live page</div>
+
+  <div class="card">
+    <div><span class="pill">LIVE</span><span class="pill">ALPHA</span><span class="pill">design-default H</span><span class="pill">real H pending</span></div>
+    <img id="live" class="cam" src="preview.jpg" alt="Live stereo camera frame">
+    <div class="caption" id="status">正在读取当前直播地址…</div>
+    <div class="caption">
+      The live image comes from Hank's local UVC/FPGA stream through a Cloudflare Quick Tunnel. It is available while the board, his PC and the tunnel are running. If the live endpoint is unavailable, the latest static preview frame is shown. Real calibration, H2/H3 acceptance and final seam numbers are still pending; the current ALPHA output is only a temporary display.
+    </div>
+  </div>
+
+  <div class="card links">
+    <a id="open" href="#">Open full HDMI stream</a>
+    <a id="snap" href="#">Current snapshot</a>
+    <a href="https://github.com/scade1/little-eyes-fpga">GitHub repository</a>
+    <a href="https://github.com/scade1/little-eyes-fpga/blob/main/members/member1-hank/progress.md">Latest progress (Hank)</a>
+  </div>
+
+  <div class="card caption">
+    Board: sync=1, pairs/s=30, fault=0, HUD LCK, fps=60. Current mode: ALPHA (mode 3). Current H: RTL design default, not calibrated. Real H needs the printed 9×6 chessboard and a bright, flat wall placement.
+  </div>
+</div>
+<script>
+(async function () {
+  const status = document.getElementById('status');
+  const img = document.getElementById('live');
+  const open = document.getElementById('open');
+  const snap = document.getElementById('snap');
+  try {
+    const r = await fetch('live.json?t=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    const base = String(j.live_url || '').replace(/\/+$/, '');
+    open.href = base ? base + '/stream?view=full' : 'preview.jpg';
+    snap.href = base ? base + '/snapshot.jpg?view=full' : 'preview.jpg';
+    if (!base) {
+      status.textContent = 'Current live URL is not set. Showing the latest preview frame.';
+      return;
+    }
+    img.src = base + '/stream?view=full&t=' + Date.now();
+    status.textContent = 'Live endpoint: ' + base + ' · updated ' + (j.updated || 'unknown') + ' · state: ' + (j.status || 'unknown');
+  } catch (e) {
+    status.textContent = 'Live URL file unavailable; showing the latest preview frame.';
+    status.className = 'caption offline';
+    open.href = 'preview.jpg';
+    snap.href = 'preview.jpg';
+  }
+})();
+</script>
+</body>
+</html>
