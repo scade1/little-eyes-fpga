@@ -1,26 +1,36 @@
-﻿# Future improvements 鈥?Hank
+# Future improvements - Hank
 
 Keep this aligned with `../progress.md`; it is the same latest-only roadmap.
 
-## P0 鈥?real H and H2/H3
+## P0 - restore HDMI/UVC live chain
 
-- Print the 9脳6, 22 mm chessboard at 100 %; bright flat placement; raw LEFT_ONLY/RIGHT_ONLY captures.
-- Corner H 鈫?UART load 鈫?independent-pose `accept_corners` 鈫?DP_2BAND seam/row alignment.
-- Produce `calibration.json` and `accept_final.json`; replace the design-default H.
+- Check board HDMI OUT → USB capture card cable/port; confirm the 8090 snapshot shows the stitched 1280x720 frame with HUD.
+- Refresh `docs/live.json` after tunnel restarts.
 
-## P1 鈥?acceptance evidence
+## P0 - real H and H2/H3
 
-- End-to-end latency 鈮?00 ms via phone slow-motion, timer + HDMI in the same frame.
+- Re-send the 2026-12-15 chessboard H over UART; run independent-pose `accept_corners`; produce `calibration.json` and `accept_final.json`.
+- Persist H in Flash so it survives power cycles.
+
+## P0 - hand seam occlusion fallback
+
+- Fix occlusion detection so a hand/foreground object forces single-view edge seam (82 or 1198) instead of DP cutting the hand.
+- Re-test with hand-burst frames, flash and power-cycle verify.
+
+## P1 - acceptance evidence
+
+- End-to-end latency ≤100 ms via phone slow-motion, timer + HDMI in the same frame.
 - 3-minute demonstration video; final 5-minute defense PPT; final submission package.
 - 10-minute on-site setup drill.
 
-## P2 鈥?completion
+## P2 - completion
 
-- Four enhancement tasks with real-camera evidence (not only model-level).
-- Member2/member3 onboarding; stable public live link (Named Tunnel/custom domain or another stable service).
+- Remaining enhancement tasks with real-camera evidence (full-FOV OV5640 capture, disparity-guided seam, local disparity warp, E1 census upgrade).
+- Member2/member3 onboarding; stable public live link (named tunnel / custom domain).
 
 ## Known open issues
 
-- ALPHA/DP ghosting; default H is not calibrated; H2/H3 not accepted.
+- HDMI signal missing at the capture card (2026-12-23).
+- Hand-seam occlusion fallback not triggering; seam cuts through hand.
+- H volatile / back to default after power-up; H2/H3 not accepted.
 - Quick Tunnel URL changes on restart; update `docs/live.json` with `scripts/publish_live_url.py`.
-

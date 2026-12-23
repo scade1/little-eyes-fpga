@@ -28,11 +28,12 @@ ul { line-height: 1.8; color: #b9c9d9; }
   <div class="sub">Stereo OV5640 real-time stitching / fusion · MES2L676-BASE-V1.2 + PG2L100H · public live page</div>
 
   <div class="card">
-    <div><span class="pill">LIVE PAGE</span><span class="pill">BOARD OFFLINE</span><span class="pill">FLASH REPROGRAMMING</span><span class="pill">real H pending</span></div>
+    <div><span class="pill">LIVE PAGE</span><span class="pill">FLASH SELF-BOOT OK (2026-12-17)</span><span class="pill">HDMI CHECK</span><span class="pill">H to reload</span></div>
     <img id="live" class="cam" src="preview.jpg" alt="Live stereo camera frame">
     <div class="caption" id="status">正在读取当前直播地址…</div>
     <div class="caption">
-      The board currently has no running bitstream after a power cycle (the previous bitstream lived only in SRAM). The dual-QSPI X8 .sfc images are prepared; Flash programming and the power-cycle verification are pending the FTDI downloader. The live image will stay black until the board is reprogrammed. The live image comes from Hank's local UVC/FPGA stream through a Cloudflare Quick Tunnel; if the live endpoint is unavailable, the latest static preview frame is shown. Real calibration, H2/H3 acceptance and final seam numbers are still pending.
+      The board self-boots the stitched 720p60 image from dual QSPI Flash (`cam_720p_full_ext_build`). The live image comes from Hank's local UVC capture through a Cloudflare Quick Tunnel; if the live endpoint is unavailable, the latest static preview frame is shown.
+      <br>2026-12-23: the board UART is alive (720p60, DP_2BAND, 30 pairs/s) but the USB capture card currently receives an all-black HDMI frame, so the live picture is black until the HDMI link is restored. The calibrated H packet is not stored in Flash and will be re-sent; the hand-seam occlusion fallback is still an open issue.
     </div>
   </div>
 
@@ -41,10 +42,11 @@ ul { line-height: 1.8; color: #b9c9d9; }
     <a id="snap" href="#">Current snapshot</a>
     <a href="https://github.com/scade1/little-eyes-fpga">GitHub repository</a>
     <a href="https://github.com/scade1/little-eyes-fpga/blob/main/members/member1-hank/progress.md">Latest progress (Hank)</a>
+    <a href="https://github.com/scade1/little-eyes-fpga/settings/access">Invite collaborators</a>
   </div>
 
   <div class="card caption">
-    Board: waiting for the FTDI downloader; no bitstream currently loaded. Persistent deployment uses the dual QSPI Flash (W25Q128JV ×2, SPI X8, 3.3 V). Real H needs the printed 9×6 chessboard and a bright, flat wall placement; the chessboard is already printed and placed.
+    Board: MES2L676-BASE-V1.2 + PG2L100H, dual OV5640, dual QSPI Flash (SPI X8, 3.3 V). Persistent deployment uses the dual QSPI Flash; SRAM is not the final delivery.
   </div>
 </div>
 <script>
