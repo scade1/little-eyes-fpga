@@ -28,12 +28,12 @@ ul { line-height: 1.8; color: #b9c9d9; }
   <div class="sub">Stereo OV5640 real-time stitching / fusion · MES2L676-BASE-V1.2 + PG2L100H · public live page</div>
 
   <div class="card">
-    <div><span class="pill">LIVE PAGE</span><span class="pill">FLASH SELF-BOOT OK (2026-12-17)</span><span class="pill">HDMI CHECK</span><span class="pill">H to reload</span></div>
+    <div><span class="pill">LIVE PAGE</span><span class="pill">FLASH SELF-BOOT OK (2026-12-17)</span><span class="pill">SRAM: seamfix9 (2026-12-23)</span><span class="pill">H to reload</span></div>
     <img id="live" class="cam" src="preview.jpg" alt="Live stereo camera frame">
     <div class="caption" id="status">正在读取当前直播地址…</div>
     <div class="caption">
       The board self-boots the stitched 720p60 image from dual QSPI Flash (`cam_720p_full_ext_build`). The live image comes from Hank's local UVC capture through a Cloudflare Quick Tunnel; if the live endpoint is unavailable, the latest static preview frame is shown.
-      <br>2026-12-23: the board UART is alive (720p60, DP_2BAND, 30 pairs/s) but the USB capture card currently receives an all-black HDMI frame, so the live picture is black until the HDMI link is restored. The calibrated H packet is not stored in Flash and will be re-sent; the hand-seam occlusion fallback is still an open issue.
+      <br>2026-12-23: HDMI/UVC link restored (the capture card had latched a "no signal" state; restarting the local UVC server re-opened it). The FPGA SRAM is running `cam_720p_seamfix9_build` (fixes the bright horizontal line across the top of a hand); Flash still holds `cam_720p_full_ext_build`. The calibrated H packet is not stored in Flash and is re-sent over UART after power-up; hand/foreground occlusion fallback is still an open item.
     </div>
   </div>
 
@@ -42,6 +42,7 @@ ul { line-height: 1.8; color: #b9c9d9; }
     <a id="snap" href="#">Current snapshot</a>
     <a href="https://github.com/scade1/little-eyes-fpga">GitHub repository</a>
     <a href="https://github.com/scade1/little-eyes-fpga/blob/main/members/member1-hank/progress.md">Latest progress (Hank)</a>
+    <a href="https://github.com/scade1/little-eyes-fpga/blob/main/docs/project-intro-defense.md">项目介绍（答辩用）</a>
     <a href="https://github.com/scade1/little-eyes-fpga/settings/access">Invite collaborators</a>
   </div>
 

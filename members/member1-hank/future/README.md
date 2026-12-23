@@ -2,10 +2,10 @@
 
 Keep this aligned with `../progress.md`; it is the same latest-only roadmap.
 
-## P0 - restore HDMI/UVC live chain
+## P0 - flash seamfix9 and power-cycle verify
 
-- Check board HDMI OUT → USB capture card cable/port; confirm the 8090 snapshot shows the stitched 1280x720 frame with HUD.
-- Refresh `docs/live.json` after tunnel restarts.
+- Generate `.sfc` for the seamfix9 bitstream, program dual QSPI Flash via `py -3 algo\deploy_flash.py`, power-cycle and verify UART + HDMI without SRAM reload.
+- Keep `cam_720p_full_ext_build` as rollback point until verified.
 
 ## P0 - real H and H2/H3
 
@@ -14,8 +14,7 @@ Keep this aligned with `../progress.md`; it is the same latest-only roadmap.
 
 ## P0 - hand seam occlusion fallback
 
-- Fix occlusion detection so a hand/foreground object forces single-view edge seam (82 or 1198) instead of DP cutting the hand.
-- Re-test with hand-burst frames, flash and power-cycle verify.
+- Make the occlusion detector actually trigger on a hand/foreground object (single-view edge seam 82 or 1198 instead of DP cutting the hand); re-test with hand-burst frames.
 
 ## P1 - acceptance evidence
 
@@ -30,7 +29,7 @@ Keep this aligned with `../progress.md`; it is the same latest-only roadmap.
 
 ## Known open issues
 
-- HDMI signal missing at the capture card (2026-12-23).
-- Hand-seam occlusion fallback not triggering; seam cuts through hand.
+- Hand-seam occlusion fallback not firing reliably (visual pass on seamfix9 hand test, automated occlusion path unverified).
 - H volatile / back to default after power-up; H2/H3 not accepted.
 - Quick Tunnel URL changes on restart; update `docs/live.json` with `scripts/publish_live_url.py`.
+- Capture card can latch "no signal"; restart the 8090 server after HDMI re-plug.

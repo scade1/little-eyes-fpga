@@ -1,18 +1,19 @@
 # Current-used files - Hank
 
-**Updated:** 2026-12-23
+**Updated:** 2026-12-23 18:25
 
 These are the files currently in use. They are not a history of completed work.
 
-## Bitstream (in Flash, self-boot)
+## Bitstreams
 
-- `bitstream/cam_720p_full_ext.sbit`
-- Size: 3,791,112 bytes
-- SHA-256: `D966834827470FBB17F02EEE5D4F713782E2BFB70D495FBE2EE7A046467CFF0E`
-- Build: `cam_720p_full_ext_build` (720p60, HD=0), timing met.
-- Programmed to dual QSPI Flash (X8) and self-boot verified on 2026-12-17.
+| Where | Build | SHA-256 | Notes |
+|---|---|---|---|
+| Dual QSPI Flash (persistent) | `cam_720p_full_ext_build` | `D966834827470FBB17F02EEE5D4F713782E2BFB70D495FBE2EE7A046467CFF0E` | 3,791,112 bytes; self-boot verified 2026-12-17; repo copy `bitstream/cam_720p_full_ext.sbit` |
+| FPGA SRAM (current test) | `cam_720p_seamfix9_build` | `FD4A648EF25F5EA1EC7A9CCCD423655F96D73FCD5ED7E74E614AD79A44D8CBC0` | 3,791,112 bytes; built 2026-12-23 18:13; `All Constraints Met`; LUT 40% / FF 23% / DRM 79% / APM 38%; not in Flash yet |
+
 - Board: MES2L676-BASE-V1.2 + PG2L100H; cameras on the FMC camera board.
 - The SRAM copy is lost on power-off and H is volatile; the Flash image is the persistent baseline.
+- seamfix9 contains the fix for the horizontal bright line across the top of a hand/arm (two-band blend fallback alpha now a seam hard switch, 8 px transition).
 
 ## Flash deployment
 
@@ -32,8 +33,8 @@ These are the files currently in use. They are not a history of completed work.
 - `live_server/uvc_mjpeg_server.py`
 - Start: `py -3 uvc_mjpeg_server.py --index 1 --backend dshow --port 8090`
 - Local URL: `http://127.0.0.1:8090/` (view=full = 1280x720 HDMI; view=left = 640x480 crop).
-- Current state (2026-12-23): server running, but the capture card receives an all-black frame from the board (HDMI link under check) → live page shows black.
-- Public tunnel URL: `docs/live.json` (`scripts/publish_live_url.py` updates it).
+- Current state (2026-12-23 18:25): server running, live 1280x720@60 stitched frame with HUD (mean ~53–56). Note: if HDMI is re-plugged while the server holds the capture device open, the card can latch "no signal" (black frame) until the server is restarted.
+- Public tunnel URL: `docs/live.json` (`scripts/publish_live_url.py` updates it). Current: `https://rom-ryan-slide-rouge.trycloudflare.com`.
 
 ## Calibration / acceptance tools
 
